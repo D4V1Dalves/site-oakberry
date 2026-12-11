@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAKBERRY Açaí</title>
+  <meta name="description" content="Existe açaí e existe OAKBERRY. Marca #1 de Açaí do Mundo." />
+  <link rel="icon" href="/img/globeicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700;800;900&family=Space+Mono&family=Yellowtail&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- 4.0 Tela de carregamento -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__fill"></div>
+    <img class="loader__logo" src="/img/logo.svg" alt="" />
+    <svg class="loader__scribble" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M-50 80 C 200 20, 300 160, 520 90 S 900 40, 1050 120 M1050 200 C 800 160, 600 300, 380 230 S -20 260, -50 330 M-50 420 C 220 360, 380 520, 600 430 S 900 380, 1050 470 M1050 560 C 760 520, 520 640, 300 570 S 0 560, -50 620" />
+    </svg>
+  </div>
+
+  <!-- 4.1 Letreiro de atributos -->
+  <div class="marquee marquee--top" aria-label="Antioxidante, Vegano, Livre de Colesterol, Livre de Gorduras Trans, Livre de Conservantes, Livre de Corantes, Sem Xarope">
+    <div class="marquee__track" data-marquee="40">
+      <span>Antioxidante</span><img src="/img/globeicon.svg" alt="" />
+      <span>Vegano</span><img src="/img/globeicon.svg" alt="" />
+      <span>Livre de Colesterol</span><img src="/img/globeicon.svg" alt="" />
+      <span>Livre de Gorduras Trans</span><img src="/img/globeicon.svg" alt="" />
+      <span>Livre de Conservantes</span><img src="/img/globeicon.svg" alt="" />
+      <span>Livre de Corantes</span><img src="/img/globeicon.svg" alt="" />
+      <span>Sem Xarope</span><img src="/img/globeicon.svg" alt="" />
+    </div>
+  </div>
+
+  <!-- 4.2 Cabeçalho -->
+  <header class="header">
+    <button class="header__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="header__nav" aria-label="Principal">
+      <div class="header__item has-mega">
+        <a href="#products">Produtos</a>
+        <div class="mega">
+          <div class="mega__links">
+            <a href="#products" data-cat="Bowls">Bowls</a>
+            <a href="#products" data-cat="Smoothies">Smoothies</a>
+            <a href="#products" data-cat="Sorbet">Sorbet</a>
+            <a href="#products" data-cat="TO GO">To Go</a>
+            <a href="#products" data-cat="Drinks">Drinks</a>
+          </div>
+          <div class="mega__tiles">
+            <a href="#products" data-cat="Bowls" class="mega__tile"><img src="/img/produtos/bowls-classic.webp" alt="" /><span>Bowls</span></a>
+            <a href="#products" data-cat="Smoothies" class="mega__tile"><img src="/img/produtos/smoothies-classic.webp" alt="" /><span>Smoothies</span></a>
+            <a href="#products" data-cat="Sorbet" class="mega__tile"><img src="/img/produtos/sorbet-acai-sorbet.webp" alt="" /><span>Sorbet</span></a>
+            <a href="#products" data-cat="TO GO" class="mega__tile"><img src="/img/produtos/to-go-acai-coconut.webp" alt="" /><span>To Go</span></a>
+            <a href="#products" data-cat="Drinks" class="mega__tile"><img src="/img/produtos/drinks-matcha-energy-tea.webp" alt="" /><span>Drinks</span></a>
+          </div>
+        </div>
+      </div>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#delivery">Delivery</a>
+      <a href="https://lojas.oakberry.com/" target="_blank" rel="noopener">Lojas</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <a class="header__logo" href="/" aria-label="OAKBERRY — início"><img src="/img/logo.svg" alt="OAKBERRY" /></a>
+    <div class="header__right">
+      <a class="pill pill--sm" href="https://www.oakberry.com.br/seja-um-franqueado" target="_blank" rel="noopener"><span>Seja um Franqueado</span></a>
+      <a class="icon" href="https://www.instagram.com/oakberryusa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.svg" alt="" /></a>
+      <a class="icon" href="https://www.tiktok.com/@oakberryusa" target="_blank" rel="noopener" aria-label="TikTok"><img src="/img/tiktok.svg" alt="" /></a>
+      <a class="icon" href="https://open.spotify.com/user/z9ir2uo29rimdone12x11h712" target="_blank" rel="noopener" aria-label="Spotify"><img src="/img/spotify.svg" alt="" /></a>
+      <a class="icon icon--flag" href="https://www.oakberry.com.br/choose-your-country" target="_blank" rel="noopener" aria-label="Escolha outro país">BR</a>
+    </div>
+  </header>
+
+  <!-- Gaveta mobile -->
+  <div class="drawer" aria-hidden="true">
+    <nav>
+      <a href="#products">Produtos</a>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#delivery">Delivery</a>
+      <a href="https://lojas.oakberry.com/" target="_blank" rel="noopener">Lojas</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Contato</a>
+      <a href="https://www.oakberry.com.br/seja-um-franqueado" target="_blank" rel="noopener">Seja um Franqueado</a>
+      <a href="https://www.oakberry.com.br/choose-your-country" target="_blank" rel="noopener">Escolha outro país</a>
+    </nav>
+    <a class="cta" href="https://www.oakberry.com.br/stores/Brazil" target="_blank" rel="noopener"><span class="cta__label">Peça seu OAK</span></a>
+  </div>
+
+  <main id="main">
+
+    <!-- 3 Hero -->
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 749px)" srcset="/img/hero-mobile.webp" />
+        <img class="hero__bg" src="/img/hero.webp" alt="Mosaico da campanha OAKBERRY 10 anos" />
+      </picture>
+      <div class="hero__overlay"></div>
+      <div class="hero__content" data-depth="-0.25">
+        <p class="hero__sub" data-reveal><span>Marca #1 de Açaí do Mundo</span></p>
+        <a class="cta" href="https://www.oakberry.com.br/stores/Brazil" target="_blank" rel="noopener"><span class="cta__label">Peça seu OAK</span></a>
+      </div>
+      <svg class="zigzag" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0 20 L50 0 L100 20 L150 0 L200 20 L250 0 L300 20 L350 0 L400 20 L450 0 L500 20 L550 0 L600 20 L650 0 L700 20 L750 0 L800 20 L850 0 L900 20 L950 0 L1000 20 L1050 0 L1100 20 L1150 0 L1200 20 L1200 40 Z"/></svg>
+    </section>
+
+    <!-- 4 Manifesto -->
+    <section class="manifesto">
+      <img class="manifesto__arara" src="/img/arara.webp" alt="" data-pop data-depth="0.7" />
+      <h1 class="display" data-title>Existe açaí e existe OAKBERRY.</h1>
+      <p class="manifesto__text" data-wipe>Tornamos o açaí conhecido e apreciado em todo o mundo.</p>
+    </section>
+
+    <!-- 5 Produtos -->
+    <section class="products" id="products">
+      <div class="products__head">
+        <h2 class="h1" data-title>Nossos produtos</h2>
+        <div class="products__filters" role="tablist" aria-label="Categorias"></div>
+      </div>
+      <p class="products__desc mono" data-reveal><span></span></p>
+      <div class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 6 Foto + acordeão -->
+    <section class="split">
+      <div class="split__media" data-depth="0.15"><img src="/img/natural.webp" alt="Bowl OAKBERRY com o selo Superfood" loading="lazy" /></div>
+      <div class="split__body">
+        <h2 class="h2" data-title>Existe um OAK perfeito para você.</h2>
+        <div class="acc">
+          <div class="acc__item is-open">
+            <button class="acc__head" aria-expanded="true">Da Amazônia<i></i></button>
+            <div class="acc__body"><p class="mono">O açaí é um fruto proveniente do açaizeiro, uma palmeira nativa da região amazônica, amplamente conhecido por seus benefícios para a saúde.</p></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__head" aria-expanded="false">Alimento funcional<i></i></button>
+            <div class="acc__body"><p class="mono">Com sua cor, característica e sabor único, o açaí é um alimento altamente nutritivo e funcional. Antioxidante e vegano.</p></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__head" aria-expanded="false">Sustentável<i></i></button>
+            <div class="acc__body"><p class="mono">Por ser sustentável e de caráter extrativista, a cultura do açaí ajuda a preservar a maior riqueza do Brasil: a Floresta Amazônica.</p></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__head" aria-expanded="false">Sem o que não precisa<i></i></button>
+            <div class="acc__body"><p class="mono">Livre de colesterol, gorduras trans, conservantes e corantes. Sem xarope.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Lifestyle -->
+    <section class="lifestyle" id="lifestyle">
+      <img class="lifestyle__arara" src="/img/arara.webp" alt="" />
+      <h2 class="statement">Já fazemos parte do estilo de vida saudável de milhões de pessoas em diversos países.</h2>
+      <div class="lifestyle__photo"><img src="/img/usopen.webp" alt="Pessoa segurando um smoothie e um bowl OAKBERRY" loading="lazy" /></div>
+      <picture class="lifestyle__events">
+        <source media="(max-width: 749px)" srcset="/img/millions-red-mobile.webp" />
+        <img src="/img/millions-red.webp" alt="OAKBERRY nos eventos: Super Bowl, F1, US Open, Miami Open, Australian Open, Lollapalooza, WSL e Ultra" loading="lazy" />
+      </picture>
+    </section>
+
+    <!-- 8 Copo girando -->
+    <section class="spin">
+      <div class="spin__sticky">
+        <p class="spin__word" aria-hidden="true">OAKBERRY OAKBERRY OAKBERRY</p>
+        <div class="spin__3d" role="img" aria-label="Copo OAKBERRY em 3D: açaí com granola, chia, mirtilo, nibs de cacau e morango">
+          <img class="spin__cup" src="/img/copo-base.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Letreiro #RespectTheOak -->
+    <div class="marquee marquee--big" aria-label="#RespectTheOak">
+      <div class="marquee__track" data-marquee="60">
+        <span>#RespectTheOak</span><img src="/img/globeicon.svg" alt="" />
+        <span>#RespectTheOak</span><img src="/img/globeicon.svg" alt="" />
+        <span>#RespectTheOak</span><img src="/img/globeicon.svg" alt="" />
+        <span>#RespectTheOak</span><img src="/img/globeicon.svg" alt="" />
+      </div>
+    </div>
+
+    <!-- 10 Oakville -->
+    <section class="oakville">
+      <div class="oakville__art">
+        <img class="oakville__logo" src="/img/logo-branca.webp" alt="OAKBERRY Açaí Bowls" data-pop data-depth="0.35" />
+      </div>
+      <div class="oakville__body">
+        <h2 class="h3">Construindo uma marca sustentável de superfood.</h2>
+        <p class="mono" data-reveal><span>Acompanhe para saber mais sobre nossa produção sustentável.</span></p>
+        <a class="cta" href="https://www.oakberry.com.br/oakville" target="_blank" rel="noopener"><span class="cta__label">Visitar Oakville</span></a>
+      </div>
+    </section>
+
+    <!-- 11 Shop -->
+    <section class="shop" id="shop">
+      <div class="shop__head">
+        <h2 class="h1" data-title>E-commerce.</h2>
+        <p class="mono" data-reveal><span>OAKERS precisam de mais do que açaí. Confira as novidades.</span></p>
+      </div>
+      <div class="shop__grid">
+        <!-- TODO: link da loja a confirmar com o cliente -->
+        <a class="card" href="#"><img src="/img/sweatshirt.webp" alt="Moletom OAKBERRY Millions" loading="lazy" /><span>Moletom Millions</span></a>
+        <a class="card" href="#"><img src="/img/oakbars.webp" alt="OAKBERRY Oakbars" loading="lazy" /><span>Oakbars</span></a>
+        <a class="card" href="#"><img src="/img/mug.webp" alt="Caneca OAKBERRY" loading="lazy" /><span>Caneca Millions</span></a>
+        <a class="card" href="#"><img src="/img/hat.webp" alt="Boné OAKBERRY Millions" loading="lazy" /><span>Boné Millions</span></a>
+      </div>
+    </section>
+
+    <!-- 12 Galeria -->
+    <section class="social">
+      <div class="social__head">
+        <h2 class="script">#RespectTheOak</h2>
+        <p class="mono" data-reveal><span>Marque @oakberry e apareça aqui.</span></p>
+      </div>
+      <div class="social__strip">
+        <div class="social__track"></div>
+      </div>
+    </section>
+
+    <!-- 13 Delivery -->
+    <section class="delivery" id="delivery">
+      <picture>
+        <source media="(max-width: 749px)" srcset="/img/delivery-mobile.webp" />
+        <img class="delivery__bg" src="/img/delivery.webp" alt="" loading="lazy" />
+      </picture>
+      <div class="delivery__overlay"></div>
+      <div class="marquee marquee--delivery" aria-label="Peça seu OAK pelo delivery">
+        <div class="marquee__track" data-marquee="50">
+          <span>Peça seu OAK pelo delivery</span><img src="/img/globeicon.svg" alt="" />
+          <span>Peça seu OAK pelo delivery</span><img src="/img/globeicon.svg" alt="" />
+          <span>Peça seu OAK pelo delivery</span><img src="/img/globeicon.svg" alt="" />
+        </div>
+      </div>
+      <div class="delivery__body">
+        <img class="delivery__plane" src="/img/airplane.webp" alt="" />
+        <h2 class="h1 delivery__titulo">Delivery ou Retirada?</h2>
+        <a class="cta" href="https://www.oakberry.com.br/stores/Brazil" target="_blank" rel="noopener"><span class="cta__label">Pedir agora</span></a>
+      </div>
+    </section>
+
+    <!-- 14 Contato -->
+    <section class="contact" id="contact">
+      <div class="contact__head">
+        <h2 class="h1" data-title>Fale com a gente</h2>
+        <p class="mono contact__txt">Conte o que você procura. A resposta chega rápido.</p>
+      </div>
+      <div class="contact__grid">
+        <a class="card card--dark" href="https://www.oakberry.com/pt-BR/seja-um-franqueado" target="_blank" rel="noopener"><img src="/img/franchise.webp" alt="" loading="lazy" /><span>Franquia</span></a>
+        <a class="card card--dark" href="https://www.oakberry.com.br/faq" target="_blank" rel="noopener"><img src="/img/faq.webp" alt="" loading="lazy" /><span>FAQ</span></a>
+        <a class="card card--dark" href="https://www.oakberry.com.br/#contact" target="_blank" rel="noopener"><img src="/img/contact.webp" alt="" loading="lazy" /><span>Contato</span></a>
+        <!-- TODO: link de Trabalhe Conosco a confirmar -->
+        <a class="card card--dark" href="#"><img src="/img/work.webp" alt="" loading="lazy" /><span>Trabalhe Conosco</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 15 Rodapé -->
+  <footer class="footer">
+    <div class="footer__social">
+      <a class="icon" href="https://www.instagram.com/oakberryusa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.svg" alt="" /></a>
+      <a class="icon" href="https://www.tiktok.com/@oakberryusa" target="_blank" rel="noopener" aria-label="TikTok"><img src="/img/tiktok.svg" alt="" /></a>
+      <a class="icon" href="https://open.spotify.com/user/z9ir2uo29rimdone12x11h712" target="_blank" rel="noopener" aria-label="Spotify"><img src="/img/spotify.svg" alt="" /></a>
+    </div>
+    <div class="footer__row">
+      <div class="footer__news">
+        <p class="h4 footer__frase">Até o próximo <span class="footer__gira">açaí.</span></p>
+        <a class="cta" href="https://www.oakberry.com.br/stores/Brazil" target="_blank" rel="noopener"><span class="cta__label">Encontrar uma loja</span></a>
+        <img class="footer__arara" src="/img/arara.webp" alt="" data-pop data-depth="0.4" />
+      </div>
+      <div class="footer__cols">
+        <div>
+          <p class="footer__title">OAKBERRY</p>
+          <a href="#products">Produtos</a>
+          <a href="https://lojas.oakberry.com/" target="_blank" rel="noopener">Lojas</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#lifestyle">Lifestyle</a>
+          <a href="https://www.oakberry.com.br/oakville" target="_blank" rel="noopener">Sustentabilidade</a>
+          <a href="#shop">Shop</a>
+        </div>
+        <div>
+          <p class="footer__title">Contato</p>
+          <a href="#">Trabalhe conosco</a>
+          <a href="https://www.oakberry.com/pt-BR/seja-um-franqueado" target="_blank" rel="noopener">Seja um franqueado</a>
+          <a href="https://www.oakberry.com.br/faq" target="_blank" rel="noopener">Precisa de ajuda?</a>
+          <a href="mailto:imprensa.oakberry@novapr.com.br">Assessoria de imprensa</a>
+        </div>
+        <div>
+          <p class="footer__title">Legal</p>
+          <a href="https://www.oakberry.com.br/terms-of-service" target="_blank" rel="noopener">Termos de serviço</a>
+          <a href="https://www.oakberry.com.br/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a>
+          <a href="https://www.oakberry.com/uploads/cec-oakberry-v1-13-08-2024.pdf" target="_blank" rel="noopener">Código de Ética e Conduta</a>
+          <a href="https://www.oakberry.com/pt-PT/mercado-de-capitais" target="_blank" rel="noopener">Mercado de Capitais</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__lockup">
+      <p class="footer__big" data-title>Existe açaí e existe OAKBERRY.</p>
+    </div>
+    <div class="footer__legal mono">
+      <span>®OAKBERRY 2026</span>
+      <a href="https://www.oakberry.com.br/choose-your-country" target="_blank" rel="noopener">Escolha outro país</a>
+      <a class="footer__fuel" href="https://www.agenciafuel.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por Fuel"><img src="/img/fuel.svg" alt="Developed by Fuel" /></a>
+    </div>
+  </footer>
+
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/ilhas.jsx"></script>
+</body>
+</html>

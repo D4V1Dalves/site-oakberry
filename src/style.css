@@ -1,0 +1,152 @@
+/* =========================================================
+   OAKBERRY — versão limpa
+   Muito respiro, poucas cores, dois tipos de letra:
+   Inter Tight (títulos em caixa alta e textos) e
+   Instrument Serif (frases de apoio).
+   ========================================================= */
+:root {
+  --fundo: #7D5393;      /* roxo claro do site original */
+  --fundo-2: #7D5393;
+  --cartao: rgba(255, 255, 255, .1);   /* fundo das fotos de produto */
+  --tinta: #FFFFFF;      /* texto branco */
+  --tinta-2: rgba(255, 255, 255, .72); /* texto secundário */
+  --acai: #2A0E33;       /* seção escura */
+  --acai-2: #4A2457;     /* botão na seção escura */
+  --roxo: #3F1455;       /* roxo escuro: texto sobre fundo branco */
+  --linha: rgba(255, 255, 255, .28);
+  --margem: 20px;
+  --f-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif: 'Instrument Serif', 'Times New Roman', serif;
+}
+@media (min-width: 900px) { :root { --margem: 24px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 15px/1.4 var(--f-sans); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+/* logo como máscara: pega a cor do texto */
+.logo { display: block; background: currentColor; -webkit-mask: url('/img/logo.svg') center / contain no-repeat; mask: url('/img/logo.svg') center / contain no-repeat; }
+
+/* ---------- tipografia ---------- */
+.titulo-gigante { font-weight: 500; text-transform: uppercase; letter-spacing: -0.035em; line-height: .86; font-size: clamp(3.4rem, 10.6vw, 11.5rem); }
+.titulo-medio { font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em; line-height: .95; font-size: clamp(2.2rem, 4.2vw, 4rem); }
+.serifa-grande { font-family: var(--f-serif); font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1; letter-spacing: -0.01em; }
+.serifa-media { font-family: var(--f-serif); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.1; }
+.rotulo { font-size: 13px; text-transform: uppercase; letter-spacing: .02em; }
+.linha { display: block; overflow: hidden; padding-bottom: .06em; }
+.linha > span { display: inline-block; }
+
+/* ---------- botões: retângulos ---------- */
+.botao { display: inline-flex; align-items: center; height: 46px; padding: 0 30px; font-size: 14px; background: #fff; color: var(--roxo); transition: background .2s; }
+.botao:hover { background: #EFE6F3; }
+.botao--claro { background: var(--acai-2); color: #fff; }
+.botao--claro:hover { background: #fff; color: var(--roxo); }
+
+/* ---------- cabeçalho ---------- */
+.topo { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 56px; padding: 0 var(--margem); color: #fff; font-size: 14px; }
+.topo { transition: background .3s, backdrop-filter .3s; }
+.topo.rolou { background: rgba(125, 83, 147, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.topo__lado { display: flex; gap: 22px; }
+.topo__lado--dir { justify-content: flex-end; }
+.topo__lado a:hover { opacity: .6; }
+.topo__logo { width: 150px; height: 20px; }
+
+/* ---------- 1. abertura ---------- */
+.abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: var(--fundo); }
+.abertura__bagas { position: absolute; inset: 0; }
+.abertura__titulo { position: absolute; left: var(--margem); right: var(--margem); top: 30%; z-index: 1; }
+.abertura__copo { position: absolute; z-index: 2; left: 50%; bottom: -6%; width: clamp(220px, 24vw, 380px); translate: -50% 0; filter: drop-shadow(0 30px 40px rgba(30, 6, 45, .4)); }
+.abertura__nota { position: absolute; left: var(--margem); bottom: var(--margem); z-index: 2; font-size: 14px; }
+.mini-card { position: absolute; right: var(--margem); bottom: var(--margem); z-index: 3; display: grid; grid-template-columns: 76px 1fr auto; grid-template-rows: 1fr auto; gap: 0 12px; width: 300px; padding: 6px 10px 6px 6px; background: rgba(255, 255, 255, .12); backdrop-filter: blur(10px); font-size: 13px; }
+.mini-card img { grid-row: 1 / 3; width: 76px; height: 76px; object-fit: contain; background: var(--cartao); }
+.mini-card__nome { padding-top: 4px; }
+.mini-card__tam { padding-top: 4px; color: var(--tinta-2); }
+.mini-card__acao { grid-column: 3; align-self: end; padding-bottom: 4px; color: var(--tinta-2); }
+.mini-card:hover .mini-card__acao { color: var(--tinta); }
+
+/* ---------- 2. produtos ---------- */
+.produtos { background: var(--fundo-2); padding: 120px 0 100px; border-top: 1px solid var(--linha); }
+.produtos__topo { display: grid; grid-template-columns: 1fr 2fr; gap: var(--margem); padding: 0 var(--margem); }
+.produtos__topo .serifa-grande { text-align: right; }
+.abas { display: flex; gap: 6px; padding: 80px var(--margem) 20px; overflow-x: auto; scrollbar-width: none; }
+.abas::-webkit-scrollbar { display: none; }
+.aba { height: 36px; padding: 0 16px; border: 1px solid var(--linha); font-size: 13px; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.aba:hover { border-color: var(--tinta); }
+.aba[aria-selected="true"] { background: #fff; color: var(--roxo); border-color: #fff; }
+.vitrine { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, calc((100% - var(--margem) * 2 - 24px) / 4)); gap: 8px; padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.vitrine::-webkit-scrollbar { display: none; }
+.produto { scroll-snap-align: start; }
+.produto__foto { aspect-ratio: 4 / 5; background: var(--cartao); display: grid; place-items: center; overflow: hidden; }
+.produto__foto img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(30, 6, 45, .35)); }
+.produto__info { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 12px 0; font-size: 14px; }
+.produto__info span:nth-child(3) { color: var(--tinta-2); }
+.produto__info span:nth-child(4) { color: var(--tinta-2); text-align: right; }
+
+/* ---------- 3. seção escura ---------- */
+.escura { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: var(--margem); min-height: 100vh; padding: 90px var(--margem) 80px; background: linear-gradient(180deg, var(--acai) 0%, #2A0E30 100%); color: #F4EEF6; overflow: hidden; }
+.escura__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.escura__bowl { position: relative; min-height: 70vh; align-self: center; cursor: grab; touch-action: pan-y; }
+.escura__bowl:active { cursor: grabbing; }
+.escura__bowl canvas { position: absolute; inset: 0; }
+.escura__lista { align-self: end; }
+.escura__lista li { padding: 22px 0 26px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.escura__lista h3 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(1.8rem, 2.4vw, 2.4rem); line-height: 1; margin-bottom: 10px; }
+.escura__lista p { font-size: 14px; color: rgba(244, 238, 246, .72); max-width: 34ch; }
+
+/* ---------- 4. tipografia com bagas ---------- */
+.respeito { position: relative; display: flex; align-items: center; min-height: 92vh; padding: 0 var(--margem); background: var(--fundo); overflow: hidden; }
+.respeito__bagas { position: absolute; inset: 0; }
+.respeito__titulo { position: relative; z-index: 1; font-size: clamp(4rem, 17vw, 19rem); }
+
+/* ---------- 5. foto ---------- */
+.foto { position: relative; height: 100vh; min-height: 560px; overflow: hidden; color: #fff; }
+.foto__img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 70% 50%; }
+.foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 4, 10, .55) 0%, rgba(14, 4, 10, 0) 55%); }
+.foto__texto { position: absolute; inset: 90px var(--margem) var(--margem); z-index: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* ---------- 6. caminhos ---------- */
+.caminhos { background: var(--fundo-2); padding: 110px var(--margem) 120px; }
+.respeito { border-top: 1px solid var(--linha); }
+.caminhos__topo { margin-bottom: 90px; }
+.lista-linhas li { border-bottom: 1px solid var(--linha); }
+.lista-linhas li:first-child { border-top: 1px solid var(--linha); }
+.lista-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-family: var(--f-serif); font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.05; }
+.lista-linhas i { flex: none; display: grid; place-items: center; width: 64px; height: 56px; border: 1px solid var(--linha); border-radius: 4px; font-family: var(--f-sans); font-style: normal; font-size: 22px; transition: background .2s, color .2s, border-color .2s; }
+.lista-linhas a:hover i { background: #fff; color: var(--roxo); border-color: #fff; }
+
+/* ---------- rodapé ---------- */
+.rodape { background: var(--fundo); padding: 70px var(--margem) var(--margem); border-top: 1px solid var(--linha); }
+.rodape__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--margem); font-size: 14px; }
+.rodape__cols div { display: flex; flex-direction: column; gap: 6px; }
+.rodape__cols .rotulo { color: var(--tinta-2); margin-bottom: 8px; }
+.rodape__cols a:hover { color: var(--tinta-2); }
+.rodape__marca { width: 100%; aspect-ratio: 239 / 31; margin: 90px 0 24px; color: #fff; }
+.rodape__base { display: flex; justify-content: space-between; font-size: 13px; color: var(--tinta-2); }
+.rodape__base a:hover { color: var(--tinta); }
+.rodape__credito { flex: 1; text-align: center; }
+@media (max-width: 899px) { .rodape__base { flex-wrap: wrap; gap: 8px 20px; } .rodape__credito { order: 3; flex-basis: 100%; text-align: left; } }
+
+/* ---------- celular ---------- */
+@media (max-width: 899px) {
+  .topo__lado a:not(:first-child) { display: none; }
+  .topo__lado--dir a:last-child { display: inline; }
+  .topo__lado--dir a:first-child { display: none; }
+  .topo__logo { width: 120px; }
+  .abertura__titulo { top: 22%; }
+  .abertura__copo { width: 58vw; bottom: 8%; }
+  .mini-card { display: none; }
+  .produtos__topo { grid-template-columns: 1fr; }
+  .produtos__topo .serifa-grande { text-align: left; }
+  .abas { padding-top: 48px; }
+  .vitrine { grid-auto-columns: 72%; }
+  .escura { grid-template-columns: 1fr; padding-top: 80px; }
+  .escura__bowl { min-height: 60vh; order: 2; }
+  .escura__lista { order: 3; }
+  .respeito { min-height: 70vh; }
+  .rodape__cols { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+}

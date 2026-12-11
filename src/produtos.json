@@ -1,0 +1,116 @@
+[
+ {
+  "cat": "Bowls",
+  "desc": "Nosso principal produto. Com toppings ilimitados e milhões de boas escolhas. Existe um OAK perfeito para você!",
+  "itens": [
+   {
+    "nome": "ONE",
+    "sub": "Açaí Bowl",
+    "tam": "270 ml",
+    "cal": "279 cal",
+    "img": "/img/produtos/bowls-one.webp"
+   },
+   {
+    "nome": "CLASSIC",
+    "sub": "Açaí Bowl",
+    "tam": "350 ml",
+    "cal": "361 cal",
+    "img": "/img/produtos/bowls-classic.webp"
+   },
+   {
+    "nome": "WORKS",
+    "sub": "Açaí Bowl",
+    "tam": "500 ml",
+    "cal": "516 cal",
+    "img": "/img/produtos/bowls-works.webp"
+   },
+   {
+    "nome": "THE OAK",
+    "sub": "Açaí Bowl",
+    "tam": "720 ml",
+    "cal": "708 cal",
+    "img": "/img/produtos/bowls-the-oak.webp"
+   }
+  ]
+ },
+ {
+  "cat": "Smoothies",
+  "desc": "Nossos smoothies são super convenientes, saborosos e com uma textura cremosa para tomar de canudo.",
+  "itens": [
+   {
+    "nome": "CLASSIC",
+    "sub": "Açaí Smoothie",
+    "tam": "350 ml",
+    "cal": "344 cal",
+    "img": "/img/produtos/smoothies-classic.webp"
+   },
+   {
+    "nome": "WORKS",
+    "sub": "Açaí Smoothie",
+    "tam": "500 ml",
+    "cal": "492 cal",
+    "img": "/img/produtos/smoothies-works.webp"
+   },
+   {
+    "nome": "THE OAK",
+    "sub": "Açaí Smoothie",
+    "tam": "720 ml",
+    "cal": "708 cal",
+    "img": "/img/produtos/smoothies-the-oak.webp"
+   }
+  ]
+ },
+ {
+  "cat": "Sorbet",
+  "desc": "Nosso OAKBERRY para levar para casa e comer a qualquer hora. Encontre nos supermercados mais perto.",
+  "itens": [
+   {
+    "nome": "AÇAÍ SORBET",
+    "sub": "Organic Açaí Sorbet",
+    "tam": "750 ml",
+    "cal": "0",
+    "img": "/img/produtos/sorbet-acai-sorbet.webp"
+   }
+  ]
+ },
+ {
+  "cat": "TO GO",
+  "desc": "Nossa barra de proteína. Perfeita para comer como snack, sempre com um leve sabor do nosso açaí OAK.",
+  "itens": [
+   {
+    "nome": "Açaí Coconut",
+    "sub": "Oakbar Açaí Coconut",
+    "tam": "50 g",
+    "cal": "224 kcal",
+    "img": "/img/produtos/to-go-acai-coconut.webp"
+   },
+   {
+    "nome": "Açaí Peanut Butter",
+    "sub": "Oakbar Açaí Peanut Butter",
+    "tam": "50 g",
+    "cal": "234 kcal",
+    "img": "/img/produtos/to-go-acai-peanut-butter.webp"
+   },
+   {
+    "nome": "Açaí Banana",
+    "sub": "Oakbar Açaí Banana",
+    "tam": "50 g",
+    "cal": "229 kcal",
+    "img": "/img/produtos/to-go-acai-banana.webp"
+   }
+  ]
+ },
+ {
+  "cat": "Drinks",
+  "desc": "Nossas bebidas prontas para beber são refrescantes e saborosas, sempre um leve sabor do nosso açaí.",
+  "itens": [
+   {
+    "nome": "Matcha Energy Tea",
+    "sub": "Matcha Energy Tea",
+    "tam": "269 ml",
+    "cal": "7 cal",
+    "img": "/img/produtos/drinks-matcha-energy-tea.webp"
+   }
+  ]
+ }
+]

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévia — Copo OAKBERRY 3D</title>
+  <link rel="icon" href="/img/globeicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #2E3133; color: #fff; font-family: 'Space Mono', monospace; overflow: hidden; }
+    #stage { position: fixed; inset: 0; }
+    .ui { position: fixed; left: 20px; bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
+    .ui button { font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.5); border-radius: 40px; padding: 8px 14px; cursor: pointer; }
+    .ui button.on { background: #FFBB33; color: #3F1455; border-color: #FFBB33; }
+    .hint { position: fixed; left: 20px; top: 18px; font-size: 12px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <p class="hint">Arraste para girar · role para aproximar</p>
+  <div class="ui">
+    <button data-view="frente" class="on">Frente</button>
+    <button data-view="lado">Lado</button>
+    <button data-view="cima">De cima</button>
+    <button data-view="baixo">De baixo</button>
+    <button data-view="girar">Girar</button>
+  </div>
+  <script type="module" src="/src/copo-preview.js"></script>
+</body>
+</html>
