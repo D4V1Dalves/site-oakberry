@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .topo__logo { width: 150px; height: 20px; }
 
 /* ---------- 1. abertura ---------- */
-.abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #7F5293 url('/img/fundo-amazonia.jpg') center bottom / max(100%, 1100px) auto no-repeat; }
+.abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #7F5293 url('/img/oak.svg') center bottom / max(100%, 1100px) auto no-repeat; }
 .abertura__bagas { position: absolute; inset: 0; }
 .abertura__titulo { position: absolute; left: var(--margem); right: var(--margem); top: 30%; z-index: 1; }
 .abertura__nota { position: absolute; left: var(--margem); bottom: var(--margem); z-index: 2; font-size: 14px; }
