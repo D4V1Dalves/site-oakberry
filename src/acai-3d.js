@@ -123,6 +123,9 @@ export function criarBagas(container, {
       p: new THREE.Vector3(),
       base: new THREE.Vector3(),
       empurra: new THREE.Vector3(),
+      ultimo: new THREE.Vector3(),       // empurrão do quadro anterior
+      w: new THREE.Vector3(),            // giro causado pelo cursor (rad/s)
+      extra: new THREE.Quaternion(),     // giro acumulado pelo cursor
       q: new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6.3, r() * 6.3, r() * 6.3)),
       giro: new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(),
       vg: 0.15 + r() * 0.5,
@@ -166,6 +169,7 @@ export function criarBagas(container, {
   io.observe(container);
 
   const m = new THREE.Matrix4(), qd = new THREE.Quaternion(), esc = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const passo = new THREE.Vector3(), eixo = new THREE.Vector3(), qr = new THREE.Quaternion();
   let antes = performance.now();
   let t = 0;
   function quadro() {
@@ -201,8 +205,21 @@ export function criarBagas(container, {
       else it.empurra.multiplyScalar(0.94);
       it.p.add(it.empurra);
 
+      // empurrada faz a baga rolar: gira em torno do eixo perpendicular ao movimento
+      passo.subVectors(it.empurra, it.ultimo);
+      it.ultimo.copy(it.empurra);
+      if (!reduce) {
+        if (passo.dot(it.empurra) > 0) it.w.add(eixo.set(-passo.y, passo.x, 0).multiplyScalar(5 / it.s));
+        it.w.multiplyScalar(Math.pow(0.08, dt)); // perde força em ~1 s
+        const ang = it.w.length() * dt;
+        if (ang > 1e-5) {
+          qr.setFromAxisAngle(eixo.copy(it.w).normalize(), ang);
+          it.extra.premultiply(qr);
+        }
+      }
+
       qd.setFromAxisAngle(it.giro, t * it.vg + it.fase);
-      qd.multiply(it.q);
+      qd.multiply(it.q).premultiply(it.extra);
       esc.setScalar(it.s);
       m.compose(it.p, qd, esc);
       bagas.setMatrixAt(i, m);

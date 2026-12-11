@@ -60,7 +60,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: var(--fundo); }
 .abertura__bagas { position: absolute; inset: 0; }
 .abertura__titulo { position: absolute; left: var(--margem); right: var(--margem); top: 30%; z-index: 1; }
-.abertura__copo { position: absolute; z-index: 2; left: 50%; bottom: -6%; width: clamp(220px, 24vw, 380px); translate: -50% 0; filter: drop-shadow(0 30px 40px rgba(30, 6, 45, .4)); }
 .abertura__nota { position: absolute; left: var(--margem); bottom: var(--margem); z-index: 2; font-size: 14px; }
 .mini-card { position: absolute; right: var(--margem); bottom: var(--margem); z-index: 3; display: grid; grid-template-columns: 76px 1fr auto; grid-template-rows: 1fr auto; gap: 0 12px; width: 300px; padding: 6px 10px 6px 6px; background: rgba(255, 255, 255, .12); backdrop-filter: blur(10px); font-size: 13px; }
 .mini-card img { grid-row: 1 / 3; width: 76px; height: 76px; object-fit: contain; background: var(--cartao); }
@@ -138,8 +137,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .topo__lado--dir a:first-child { display: none; }
   .topo__logo { width: 120px; }
   .abertura__titulo { top: 22%; }
-  .abertura__copo { width: 58vw; bottom: 8%; }
-  .mini-card { display: none; }
+    .mini-card { display: none; }
   .produtos__topo { grid-template-columns: 1fr; }
   .produtos__topo .serifa-grande { text-align: left; }
   .abas { padding-top: 48px; }

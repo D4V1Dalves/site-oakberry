@@ -105,7 +105,6 @@ if (!reduce) {
     animate(linhas(raiz), { y: ['105%', '0%'], duration: 1100, delay: stagger(110, { start: atraso }), ease: 'outExpo' });
 
   subir($('.abertura'), 150);
-  animate('.abertura__copo', { scale: [0.85, 1], opacity: [0, 1], duration: 1400, delay: 350, ease: 'outExpo' });
   animate(['.abertura__nota', '.mini-card'], { opacity: [0, 1], y: [12, 0], duration: 800, delay: stagger(100, { start: 900 }), ease: 'outQuart' });
   aoVer($('.respeito'), (el) => subir(el), { limiar: 0.3 });
 
@@ -115,11 +114,6 @@ if (!reduce) {
     aoVer(el, () => animate(el, { opacity: 1, y: 0, duration: 900, ease: 'outQuart' }));
   });
 
-  // copo da abertura afunda devagar ao rolar
-  animate('.abertura__copo', {
-    y: ['0%', '22%'], ease: 'linear',
-    autoplay: onScroll({ target: '.abertura', enter: 'top top', leave: 'bottom top', sync: 0.5 }),
-  });
   // foto: leve parallax
   animate('.foto__img', {
     y: ['-6%', '6%'], ease: 'linear',
