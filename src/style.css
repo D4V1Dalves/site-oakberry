@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .topo__logo { width: 150px; height: 20px; }
 
 /* ---------- 1. abertura ---------- */
-.abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #7F5293 url('/img/oak.svg') center bottom / max(100%, 1100px) auto no-repeat; }
+.abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #7F5293 url('/img/fundo-amazonia.webp') center bottom / max(100%, 1100px) auto no-repeat; }
 .abertura__bagas { position: absolute; inset: 0; }
 /* foto que aparece ao passar o mouse numa baga */
 .baga-foto { position: absolute; left: 0; top: 0; z-index: 4; width: 220px; padding: 6px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 48px rgba(30, 6, 45, .35); pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform; }
