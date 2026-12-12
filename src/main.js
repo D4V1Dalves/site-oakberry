@@ -62,7 +62,12 @@ const carregarBagas = (el, opcoes) => aoVer(el, async () => {
   } catch (err) { console.warn('Bagas 3D indisponíveis', err); }
 }, { limiar: 0, margem: '300px' });
 
-carregarBagas($('.abertura__bagas'), { quantidade: 16, queda: 0.22, tamanho: [0.28, 0.62], semente: 3 });
+// hover nas bagas da abertura: fotos do trabalho do Eduardo Crepaldi (Behance) para a OAKBERRY
+const galeria = [
+  ...Array.from({ length: 8 }, (_, i) => `post-${i + 1}.webp`),
+  'story-1.webp', 'story-2.webp', 'story-3.webp',
+].map((f) => `${import.meta.env.BASE_URL}img/behance/${f}`);
+carregarBagas($('.abertura__bagas'), { quantidade: 16, queda: 0.22, tamanho: [0.28, 0.62], semente: 3, galeria });
 carregarBagas($('.respeito__bagas'), { quantidade: 26, queda: 0.55, tamanho: [0.25, 0.75], semente: 11 });
 
 /* ---------- bowl 3D na seção escura ---------- */
@@ -70,11 +75,14 @@ const bowl = $('.escura__bowl');
 aoVer(bowl, async () => {
   try {
     const { criarCopo } = await import('./copo-glb.js');
-    const { state } = await criarCopo(bowl, { sombra: true, chao: false, escuro: true, enquadre: 0.9, elevacao: 0.5 });
+    const { state } = await criarCopo(bowl, { sombra: true, chao: false, escuro: true, luzDireita: true, enquadre: 0.72, elevacao: 0.42 });
+    // em diagonal: boca do bowl virada para a luz da direita
+    state.incl = -0.32;
+    state.tilt = 0.12;
     if (!reduce) {
       animate(state, {
         rot: [-0.8, Math.PI * 1.2],
-        y: [-1.2, 0.6],
+        y: [-0.25, 0.1], // sobe pouco: a base continua escondida pela próxima seção
         ease: 'linear',
         autoplay: onScroll({ target: '.escura', enter: 'bottom top', leave: 'top bottom', sync: 0.4 }),
       });

@@ -20,6 +20,7 @@ export async function criarCopo(container, {
   url = MODELO_URL,
   elevacao = 0.42, // ângulo da câmera acima do horizonte (rad): tigela fica melhor vista de cima
   onProgresso = null,
+  luzDireita = false,  // luz principal vindo da direita (sombra do lado esquerdo)
 } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: fundoCor === null, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -38,6 +39,13 @@ export async function criarCopo(container, {
   scene.add(new THREE.HemisphereLight('#ffffff', '#1c1024', escuro ? 0.25 : 0.7));
   const key = new THREE.DirectionalLight('#fff4e8', escuro ? 2.8 : 2.0);
   key.position.set(escuro ? 5 : 4, 8, escuro ? 3 : 5); // mais lateral = sombreamento mais forte
+  if (luzDireita) {
+    // luz rasante pela direita: o lado esquerdo do bowl cai na sombra
+    renderer.toneMappingExposure = 0.5;
+    scene.environmentIntensity = 0.12;
+    key.position.set(9, 3.5, 1.5);
+    key.intensity = 3.4;
+  }
   key.castShadow = sombra;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
@@ -46,6 +54,10 @@ export async function criarCopo(container, {
   const rim = new THREE.DirectionalLight(escuro ? '#B98CFF' : '#FFC9A0', escuro ? 1.4 : 1.0); // contraluz roxa no modo escuro
   rim.position.set(-5, 3, -4);
   scene.add(rim);
+  if (luzDireita) {
+    scene.children.find((o) => o.isHemisphereLight).intensity = 0.08;
+    rim.intensity = 0.5; // só um fio de contraluz roxa à esquerda
+  }
 
   // carrega e normaliza: centraliza e escala para ~3 unidades de largura
   const gltf = await new GLTFLoader().loadAsync(url, (e) => {
@@ -64,7 +76,8 @@ export async function criarCopo(container, {
   modelo.position.sub(centro);              // centro no (0,0,0)
   const piso = caixa.min.y - centro.y;      // altura da base
 
-  const copo = new THREE.Group(); // gira em volta do eixo vertical
+  const copo = new THREE.Group(); // gira em volta do próprio eixo; a inclinação vem depois
+  copo.rotation.order = 'ZYX';
   copo.add(modelo);
   scene.add(copo);
 

@@ -80,6 +80,7 @@ export function criarBagas(container, {
   profundidade = [-5, 2.5],
   semente = 3,
   rolagem = true,      // desloca o grupo conforme a página rola
+  galeria = null,      // lista de imagens: passar o mouse numa baga mostra uma delas
 } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -163,6 +164,42 @@ export function criarBagas(container, {
     mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
   };
   window.addEventListener('pointermove', aoMover, { passive: true });
+  const aoSair = () => mouse.set(9, 9);
+  document.addEventListener('pointerleave', aoSair);
+
+  // hover: a baga sob o cursor para de fugir, cresce e mostra uma foto
+  let cartao = null, fotoCartao = null, sobre = -1;
+  const ptr = { x: 0, y: 0 };
+  const guardarPtr = (e) => { if (e.pointerType !== 'touch') { ptr.x = e.clientX; ptr.y = e.clientY; } else mouse.set(9, 9); };
+  if (galeria?.length) {
+    galeria.forEach((src) => { new Image().src = src; }); // pré-carrega
+    cartao = document.createElement('div');
+    cartao.className = 'baga-foto';
+    cartao.setAttribute('aria-hidden', 'true');
+    fotoCartao = document.createElement('img');
+    fotoCartao.alt = '';
+    cartao.appendChild(fotoCartao);
+    (container.parentElement || container).appendChild(cartao);
+    window.addEventListener('pointermove', guardarPtr, { passive: true });
+  }
+  function marcar(i) {
+    if (i === sobre || !cartao) return;
+    sobre = i;
+    const sec = container.parentElement || container;
+    if (i < 0) { cartao.classList.remove('baga-foto--on'); sec.style.cursor = ''; return; }
+    fotoCartao.src = galeria[i % galeria.length];
+    cartao.classList.add('baga-foto--on');
+    sec.style.cursor = 'pointer';
+  }
+  function posicionarCartao() {
+    if (!cartao || sobre < 0) return;
+    const b = (container.parentElement || container).getBoundingClientRect();
+    const w = cartao.offsetWidth, h = cartao.offsetHeight;
+    let x = ptr.x - b.left + 24, y = ptr.y - b.top - h / 2;
+    if (x + w > b.width - 12) x = ptr.x - b.left - w - 24; // vira para a esquerda perto da borda
+    y = Math.max(70, Math.min(y, b.height - h - 12));
+    cartao.style.transform = `translate(${x}px, ${y}px)`;
+  }
 
   let visivel = true;
   const io = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { rootMargin: '100px' });
@@ -188,7 +225,23 @@ export function criarBagas(container, {
       desl = (-b.top / innerHeight) * 2.2;
     }
 
+    // qual baga está sob o cursor (a mais perto da câmera)
+    let achou = -1;
+    if (cartao) {
+      let perto = Infinity;
+      itens.forEach((it, i) => {
+        const r2 = (it.s * (it.cresce || 1)) ** 2;
+        if (ray.ray.distanceSqToPoint(it.p) < r2) {
+          const d = it.p.distanceToSquared(camera.position);
+          if (d < perto) { perto = d; achou = i; }
+        }
+      });
+      marcar(achou);
+      posicionarCartao();
+    }
+
     itens.forEach((it, i) => {
+      it.cresce = THREE.MathUtils.lerp(it.cresce || 1, i === achou ? 1.15 : 1, 0.15);
       // queda contínua com volta pelo topo
       let y = it.base.y - t * queda * it.vq + desl * (1 + it.z * 0.08);
       const faixa = meia.h * 2 + 2;
@@ -201,7 +254,8 @@ export function criarBagas(container, {
       // empurrão do cursor (só perto do plano da frente)
       tmp.copy(it.p).sub(alvo); tmp.z = 0;
       const d = tmp.length(), raio = 2.4;
-      if (d < raio && it.z > -2.5) it.empurra.lerp(tmp.normalize().multiplyScalar((1 - d / raio) * 1.6), 0.12);
+      if (i === achou) it.empurra.multiplyScalar(0.9); // a baga em hover fica parada sob o cursor
+      else if (d < raio && it.z > -2.5) it.empurra.lerp(tmp.normalize().multiplyScalar((1 - d / raio) * 1.6), 0.12);
       else it.empurra.multiplyScalar(0.94);
       it.p.add(it.empurra);
 
@@ -220,7 +274,7 @@ export function criarBagas(container, {
 
       qd.setFromAxisAngle(it.giro, t * it.vg + it.fase);
       qd.multiply(it.q).premultiply(it.extra);
-      esc.setScalar(it.s);
+      esc.setScalar(it.s * it.cresce);
       m.compose(it.p, qd, esc);
       bagas.setMatrixAt(i, m);
       coroas.setMatrixAt(i, m);
@@ -236,6 +290,9 @@ export function criarBagas(container, {
       renderer.setAnimationLoop(null);
       io.disconnect();
       window.removeEventListener('pointermove', aoMover);
+      window.removeEventListener('pointermove', guardarPtr);
+      document.removeEventListener('pointerleave', aoSair);
+      cartao?.remove();
       renderer.dispose();
       renderer.domElement.remove();
     },

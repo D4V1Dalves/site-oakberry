@@ -59,6 +59,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- 1. abertura ---------- */
 .abertura { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #7F5293 url('/img/oak.svg') center bottom / max(100%, 1100px) auto no-repeat; }
 .abertura__bagas { position: absolute; inset: 0; }
+/* foto que aparece ao passar o mouse numa baga */
+.baga-foto { position: absolute; left: 0; top: 0; z-index: 4; width: 220px; padding: 6px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 48px rgba(30, 6, 45, .35); pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+.baga-foto img { width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+.baga-foto--on { opacity: 1; }
+.baga-foto--on img { animation: baga-foto-entra .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes baga-foto-entra { from { transform: scale(.92); } to { transform: scale(1); } }
+@media (hover: none) { .baga-foto { display: none; } }
 .abertura__titulo { position: absolute; left: var(--margem); right: var(--margem); top: 30%; z-index: 1; }
 .abertura__nota { position: absolute; left: var(--margem); bottom: var(--margem); z-index: 2; font-size: 14px; }
 .mini-card { position: absolute; right: var(--margem); bottom: var(--margem); z-index: 3; display: grid; grid-template-columns: 76px 1fr auto; grid-template-rows: 1fr auto; gap: 0 12px; width: 300px; padding: 6px 10px 6px 6px; background: rgba(255, 255, 255, .12); backdrop-filter: blur(10px); font-size: 13px; }
@@ -88,8 +95,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- 3. seção escura ---------- */
 .escura { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: var(--margem); min-height: 100vh; padding: 90px var(--margem) 80px; background: linear-gradient(180deg, var(--acai) 0%, #2A0E30 100%); color: #F4EEF6; overflow: hidden; }
-.escura__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.escura__bowl { position: relative; min-height: 70vh; align-self: center; cursor: grab; touch-action: pan-y; }
+.escura__texto { position: relative; z-index: 1; grid-column: 1; grid-row: 1; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+/* bowl grande, puxado para a esquerda e encostado embaixo: a seção seguinte esconde ~10% dele */
+.escura__bowl { position: relative; grid-column: 1 / 3; grid-row: 1; align-self: end; height: 92vh; min-height: 560px; margin: 0 0 calc(-80px - 10vh) -4vw; cursor: grab; touch-action: pan-y; }
+.escura__lista { position: relative; z-index: 1; grid-column: 3; grid-row: 1; }
 .escura__bowl:active { cursor: grabbing; }
 .escura__bowl canvas { position: absolute; inset: 0; }
 .escura__lista { align-self: end; }
@@ -105,8 +114,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- 5. foto ---------- */
 .foto { position: relative; height: 100vh; min-height: 560px; overflow: hidden; color: #fff; }
 .foto__img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 70% 50%; }
-.foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 4, 10, .55) 0%, rgba(14, 4, 10, 0) 55%); }
+.foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 4, 10, .65) 0%, rgba(14, 4, 10, .2) 45%, rgba(14, 4, 10, 0) 60%); }
 .foto__texto { position: absolute; inset: 90px var(--margem) var(--margem); z-index: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.foto__meio { max-width: 460px; }
+.foto__lead { font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.45; color: rgba(255, 255, 255, .86); }
+.foto__momentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.foto__momentos li { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .3); }
+.foto__momentos .rotulo { display: block; margin-bottom: 6px; font-size: 11px; color: rgba(255, 255, 255, .7); }
+.foto__momentos p { font-family: var(--f-serif); font-size: 1.15rem; line-height: 1.1; }
+@media (max-width: 899px) { .foto__meio { max-width: 70%; } .foto__momentos { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; } }
 
 /* ---------- 6. caminhos ---------- */
 .caminhos { background: var(--fundo-2); padding: 110px var(--margem) 120px; }
@@ -143,8 +159,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .abas { padding-top: 48px; }
   .vitrine { grid-auto-columns: 72%; }
   .escura { grid-template-columns: 1fr; padding-top: 80px; }
-  .escura__bowl { min-height: 60vh; order: 2; }
-  .escura__lista { order: 3; }
+  .escura__bowl { grid-column: auto; grid-row: auto; height: auto; min-height: 60vh; margin: 0 -10vw -16vh; order: 3; }
+  .escura__lista { grid-column: auto; grid-row: auto; order: 2; }
+  .escura__texto { grid-row: auto; }
   .respeito { min-height: 70vh; }
   .rodape__cols { grid-template-columns: 1fr 1fr; row-gap: 36px; }
 }
